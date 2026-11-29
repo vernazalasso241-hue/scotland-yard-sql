@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma interactiva para aprender SQL resolviendo crímenes en el Londres de 1891.">
+  <title>Scotland Yard — Archivos Secretos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️‍♂️</text></svg>">
+  
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/show-hint.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <div id="app" class="home-active">
+    <aside id="sidebar" aria-label="Menú de Navegación">
+      <h1>Scotland Yard</h1>
+      <p class="tagline">Archivos Secretos · Depto. de Datos</p>
+
+      <div class="progress-container" id="global-progress-container">
+        <div class="progress-text" id="progress-text">Progreso Global: 0 / 0</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+            <button id="reset-game-btn" class="danger" style="width:100%; margin-bottom: 0.5rem; font-size: 0.8rem; padding: 0.4rem;" aria-label="Borrar todo el progreso y reiniciar el juego">🗑️ Reiniciar Progreso</button>
+      
+      <!-- NUEVO BOTÓN DE SONIDO -->
+      <button id="mute-btn" class="ghost" style="width:100%; margin-bottom: 1rem; font-size: 0.8rem; padding: 0.4rem;" onclick="toggleMute()">🔊 Sonido Activado</button>
+
+      <div id="seasons">...</div>
+
+      <div id="seasons"><p class="placeholder" style="padding:1rem;">Cargando expedientes...</p></div>
+    </aside>
+
+    <main id="main" aria-live="polite">
+      
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- VISTA 1: DASHBOARD (MENÚ PRINCIPAL)             -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <section id="home-view" style="display: block;">
+        <div style="margin-bottom: 2rem; text-align: center;">
+          <h2 style="font-size: 2.8rem; margin-bottom: 0.5rem; font-family: 'Georgia', serif; color: var(--accent); text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);">Archivos Confidenciales</h2>
+          <p style="color: var(--muted); font-size: 1.2rem;">Selecciona una temporada para continuar tu entrenamiento como Detective de Datos.</p>
+        </div>
+        
+        <div class="course-grid">
+          
+          <!-- Tarjeta Temporada 1 -->
+          <div class="course-card" onclick="startCourse('s1')">
+            <div class="course-badge badge-t1">Temporada 1</div>
+            <h3>El Legado de Moriarty</h3>
+            <p>Los fundamentos. Aprende a leer tablas, filtrar registros y unir datos mientras resuelves el asesinato de Lord Blackwood y desmantelas la red del Profesor.</p>
+            
+            <div class="course-progress-container">
+              <span>Progreso</span>
+              <div class="course-progress-bar-bg">
+                <div class="course-progress-bar-fill" id="fill-s1" style="width: 0%;"></div>
+              </div>
+              <span id="prog-s1">0% (0/13)</span>
+            </div>
+          </div>
+          
+          <!-- Tarjeta Temporada 2 -->
+          <div class="course-card" onclick="startCourse('s2')">
+            <div class="course-badge badge-t2">Nivel Entrevistas</div>
+            <h3>Los Casos Sin Resolver</h3>
+            <p>SQL Avanzado para entrevistas. Domina funciones de ventana (NTILE, LAG), Self-Joins, CTEs y reportes ejecutivos (ROLLUP) con los misterios clásicos de Holmes.</p>
+            
+            <div class="course-progress-container">
+              <span>Progreso</span>
+              <div class="course-progress-bar-bg">
+                <div class="course-progress-bar-fill green" id="fill-s2" style="width: 0%;"></div>
+              </div>
+              <span id="prog-s2">0% (0/18)</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- VISTA 2: WORKSPACE (EL JUEGO ACTIVO)            -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <div id="workspace-view" style="display: none;">
+        
+        <header id="case-header">
+          <div>
+            <button onclick="goHome()" style="margin-bottom: 0.5rem; background: transparent; border: none; color: var(--accent); cursor: pointer; padding: 0; font-size: 0.9rem; font-weight: bold; transition: color 0.2s;">← Volver al Menú Principal</button>
+            <br>
+            <span id="case-season" class="season-badge"></span>
+            <h2 id="case-title">Cargando caso...</h2>
+          </div>
+          <span id="case-status" class="status-badge">🔒 Enigma Abierto</span>
+        </header>
+
+        <section id="briefing" class="panel" aria-labelledby="briefing-title">
+          <h3 id="briefing-title">📜 Diario de Campo</h3>
+          <p id="case-briefing" style="font-size: 1.05rem; min-height: 3rem;"></p>
+          <div id="case-concept" class="concept-box"></div>
+          <div id="case-task" class="task-box"><strong>🔎 Objetivo de la Investigación:</strong> <br><span id="task-text"></span></div>
+        </section>
+
+        <section id="schema-section" class="panel" aria-labelledby="schema-title">
+          <h3 id="schema-title">🗄️ Archivos de la Policía (Esquema)</h3>
+          <div id="schema-viewer" class="schema-grid"></div>
+        </section>
+
+        <section id="query-section" class="panel" aria-labelledby="query-title">
+          <h3 id="query-title">🧠 Libreta de Deducciones (SQL) <span style="font-size:0.75rem; font-weight:normal; margin-left:10px; text-transform: none;">(Ctrl+Enter para ejecutar)</span></h3>
+          <textarea id="sql-editor" aria-label="Editor de consultas SQL"></textarea>
+          <div class="actions">
+            <button id="run-btn" class="primary">▶ Ejecutar Deducción</button>
+            <button id="hint-btn">💡 Pedir Consejo a Watson</button>
+            <button id="surrender-btn" class="danger" style="display:none;">🏳️ Confesar Derrota</button>
+            <button id="study-btn" class="ghost">👁️ Ver Solución (Estudio)</button>
+            <button id="reset-btn" class="ghost">🔄 Revisar Escena</button>
+          </div>
+        </section>
+
+        <section id="result-section" class="panel" aria-labelledby="result-title">
+          <h3 id="result-title">🔎 Resultados de la Deducción</h3>
+          <div id="result-container"><p class="placeholder">Escribe tu deducción y ejecútala para ver qué revela.</p></div>
+        </section>
+
+        <section id="hint-section" class="panel" aria-labelledby="hint-title">
+          <h3 id="hint-title">🧠 Consejos del Detective</h3>
+          <div id="hint-container"><p class="placeholder">Si el caso se complica, pide ayuda. La lógica siempre prevalece.</p></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE SOLUCIÓN (MODO ESTUDIO) -->
+  <dialog id="solution-modal">
+    <div class="modal-header">
+      <h3>🔍 Análisis Forense de la Solución</h3>
+      <button id="close-modal-btn" class="ghost">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>Esta es la consulta correcta. Aquí tienes el desglose de lo que hace cada componente:</p>
+      <pre id="modal-sql-code"></pre>
+      <ul id="modal-explanations"></ul>
+    </div>
+    <div class="modal-footer">
+      <button id="accept-solution-btn" class="primary">📋 Copiar al Editor</button>
+    </div>
+  </dialog>  
+
+  <!-- Scripts Base -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/sql/sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/hint/show-hint.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+
+  <!-- Scripts del Juego -->
+  <script src="js/db.js"></script>
+  <script src="js/hints.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/data_t2.js"></script>
+  <script src="js/data_t3.js"></script>
+  <script src="js/data_t4.js"></script>
+  <script src="js/data_t5.js"></script>
+  <script src="js/data_s2.js"></script>
+  <script src="js/sound.js"></script> <!-- NUEVO -->
+  <script src="js/app.js"></script>
+</body>
+</html>
