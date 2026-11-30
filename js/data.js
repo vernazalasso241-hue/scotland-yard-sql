@@ -1,7 +1,10 @@
 // ─────────────────────────────────────────────
 // EL EXPEDIENTE MORIARTY — 13 EPISODIOS
 // ─────────────────────────────────────────────
-const CASES = [
+window.CASES = Array.isArray(window.CASES) ? window.CASES : [];
+var CASES = window.CASES;
+
+mergeCasesIntoBase([
   {
     id: 's1c1', season: 1, seasonTitle: 'El Primer Acto: La Escena', title: 'El cuerpo en la biblioteca',
     briefing: 'Londres, 1891. Una espesa niebla cubre las calles. Lord Blackwood ha sido hallado sin vida en la biblioteca de su mansión durante un baile de máscaras. Tú, el detective consultor, acabas de llegar a la escena. Watson te entrega el primer registro policial. Antes de deducir nada, debes aprender a leer los archivos: cómo extraer las columnas exactas que necesitas de una tabla.',
@@ -18,7 +21,7 @@ FROM nombre_tabla;</pre>`,
       INSERT INTO escena_crimen VALUES
         (1, 'Lord Blackwood', 'Biblioteca', '23:15', 'Envenenamiento por cianuro', 'Copa de brandy'),
         (2, 'Sir Reginald', 'Jardín', '22:30', 'Caída accidental', 'Ninguna');`,
-    solutionSQL: "SELECT victima, hora_estimada, causa_muerte FROM escena_crimen;",
+    solutionSQL: 'SELECT victima, hora_estimada, causa_muerte FROM escena_crimen;',
     ordered: false,
     hints: ['Necesitas consultar la tabla escena_crimen.', 'Enumera en el SELECT las tres columnas pedidas: victima, hora_estimada, causa_muerte.', 'SELECT victima, hora_estimada, causa_muerte FROM escena_crimen;']
   },
@@ -98,7 +101,7 @@ ORDER BY columna_agrupada;</pre>`,
         (7, 'Sam', 'Cocinero'),
         (8, 'Rose', 'Dama de compañía'),
         (9, 'Tim', 'Jardinero');`,
-    solutionSQL: "SELECT puesto, COUNT(*) AS total FROM sirvientes GROUP BY puesto ORDER BY puesto;",
+    solutionSQL: 'SELECT puesto, COUNT(*) AS total FROM sirvientes GROUP BY puesto ORDER BY puesto;',
     ordered: true,
     hints: ['Usa GROUP BY puesto y COUNT(*).', 'Ordena por puesto.', 'SELECT puesto, COUNT(*) AS total FROM sirvientes GROUP BY puesto ORDER BY puesto;']
   },
@@ -126,7 +129,7 @@ ORDER BY a.columna1 ASC;</pre>`,
         (3, 3, '07:00-15:00'),
         (4, 4, '16:00-00:00'),
         (5, 4, '09:00-17:00');`,
-    solutionSQL: "SELECT s.nombre, t.horario FROM sirvientes s JOIN turnos t ON s.id = t.sirviente_id ORDER BY s.nombre ASC, t.id ASC;",
+    solutionSQL: 'SELECT s.nombre, t.horario FROM sirvientes s JOIN turnos t ON s.id = t.sirviente_id ORDER BY s.nombre ASC, t.id ASC;',
     ordered: true,
     hints: ['Haz un JOIN entre sirvientes y turnos.', 'La condición de unión es s.id = t.sirviente_id.', 'SELECT s.nombre, t.horario FROM sirvientes s JOIN turnos t ON s.id = t.sirviente_id ORDER BY s.nombre ASC, t.id ASC;']
   },
@@ -148,7 +151,7 @@ FROM nombre_tabla;</pre>`,
         (2, 'Librería Hatch', 'Papel'),
         (3, 'Química Alder', 'Cianuro'),
         (4, 'Sastre Voss', 'Tela');`,
-    solutionSQL: "SELECT DISTINCT proveedor AS proveedor_oficial FROM pedidos;",
+    solutionSQL: 'SELECT DISTINCT proveedor AS proveedor_oficial FROM pedidos;',
     ordered: false,
     hints: ['Usa DISTINCT para no repetir.', 'Renombra la columna con AS proveedor_oficial.', 'SELECT DISTINCT proveedor AS proveedor_oficial FROM pedidos;']
   },
@@ -172,7 +175,7 @@ WHERE columna_vacia IS NULL;</pre>`,
         (2, 'Nota: "El Cuervo paga al amanecer"', NULL),
         (3, 'Guantes de goma en la cocina', 'Briggs'),
         (4, 'Reloj suizo grabado con una M', NULL);`,
-    solutionSQL: "SELECT id, descripcion FROM pistas WHERE encontrado_por IS NULL;",
+    solutionSQL: 'SELECT id, descripcion FROM pistas WHERE encontrado_por IS NULL;',
     ordered: false,
     hints: ['Usa WHERE encontrado_por IS NULL.', 'Selecciona id y descripcion.', 'SELECT id, descripcion FROM pistas WHERE encontrado_por IS NULL;']
   },
@@ -226,7 +229,7 @@ WHERE id IN (
         (2, 'Marcus Thorne', 45),
         (3, 'Rafael Kane', 50),
         (4, 'Oswald Pike', 33);`,
-    solutionSQL: "SELECT nombre FROM sospechosos WHERE id IN (SELECT persona_id FROM antecedentes);",
+    solutionSQL: 'SELECT nombre FROM sospechosos WHERE id IN (SELECT persona_id FROM antecedentes);',
     ordered: false,
     hints: ['Usa WHERE id IN (SELECT persona_id FROM antecedentes).', 'Selecciona solo el nombre.', 'SELECT nombre FROM sospechosos WHERE id IN (SELECT persona_id FROM antecedentes);']
   },
@@ -275,7 +278,7 @@ HAVING COUNT(*) &gt; 3;</pre>`,
         (5, 'Marcus Thorne', 'Biblioteca'),
         (6, 'Marcus Thorne', 'Biblioteca'),
         (7, 'Marcus Thorne', 'Biblioteca');`,
-    solutionSQL: "SELECT sospechoso, COUNT(*) AS visitas FROM visitas GROUP BY sospechoso HAVING COUNT(*) > 3;",
+    solutionSQL: 'SELECT sospechoso, COUNT(*) AS visitas FROM visitas GROUP BY sospechoso HAVING COUNT(*) > 3;',
     ordered: false,
     hints: ['Agrupa por sospechoso y cuenta con COUNT(*).', 'Filtra los grupos con HAVING COUNT(*) > 3.', 'SELECT sospechoso, COUNT(*) AS visitas FROM visitas GROUP BY sospechoso HAVING COUNT(*) > 3;']
   },
@@ -299,7 +302,7 @@ ORDER BY ranking ASC;</pre>`,
         (4, 'S.M.', 4500),
         (5, 'Kane', 3200),
         (6, 'El Cuervo', 1500);`,
-    solutionSQL: "SELECT miembro, SUM(monto) AS total, RANK() OVER (ORDER BY SUM(monto) DESC) AS ranking FROM pagos GROUP BY miembro ORDER BY ranking ASC;",
+    solutionSQL: 'SELECT miembro, SUM(monto) AS total, RANK() OVER (ORDER BY SUM(monto) DESC) AS ranking FROM pagos GROUP BY miembro ORDER BY ranking ASC;',
     ordered: true,
     hints: ['Suma el monto con SUM(monto) y agrupa por miembro.', 'Añade RANK() OVER (ORDER BY SUM(monto) DESC) AS ranking.', 'SELECT miembro, SUM(monto) AS total, RANK() OVER (ORDER BY SUM(monto) DESC) AS ranking FROM pagos GROUP BY miembro ORDER BY ranking ASC;']
   },
@@ -340,4 +343,13 @@ ORDER BY nivel;</pre>`,
     ordered: true,
     hints: ['El caso base busca WHERE jefe_id IS NULL.', 'El paso recursivo une red_criminal con la CTE j ON r.jefe_id = j.id.', 'Usa WITH RECURSIVE jerarquia AS (caso base UNION ALL paso recursivo) SELECT nombre, nivel FROM jerarquia ORDER BY nivel, nombre;']
   }
-];
+]);
+
+function mergeCasesIntoBase(items) {
+  if (!Array.isArray(items)) return;
+  items.forEach(c => {
+    if (c && c.id && !CASES.some(x => x && x.id === c.id)) {
+      CASES.push(c);
+    }
+  });
+}
