@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Georgia', serif; line-height: 1.6; }
 
-/* 🟢 NUEVO: Efecto Viñeta (Ambiente de misterio) */
+/* Efecto Viñeta (Ambiente de misterio) */
 body::after {
   content: "";
   position: fixed;
@@ -26,7 +26,7 @@ body::after {
 .season-group { margin-bottom: 1.5rem; }
 .season-group h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin: 0 0 0.5rem; border-bottom: 1px dashed var(--border); padding-bottom: 0.3rem; }
 
-/* 🟢 NUEVO: Barra de Progreso */
+/* Barra de Progreso */
 .progress-container { margin-bottom: 1rem; font-family: 'Segoe UI', sans-serif; }
 .progress-text { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.3rem; font-weight: bold; display: flex; justify-content: space-between; }
 .progress-bar-bg { background: var(--panel-2); border: 1px solid var(--border); height: 12px; border-radius: 6px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
@@ -52,23 +52,12 @@ body::after {
 .panel h3 { margin: 0 0 0.8rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); font-family: 'Segoe UI', sans-serif; }
 .task-box { background: var(--panel-2); border-left: 4px solid var(--accent); padding: 0.8rem 1rem; border-radius: 4px; margin-top: 1rem; font-size: 1rem; }
 
-/* 🟢 NUEVO: Efecto Máquina de Escribir para el Diario de Campo */
-#case-briefing { 
-  font-family: 'Courier New', Courier, monospace; 
-  color: #d4c5a0; /* Color ligeramente sepia */
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.typewriter-cursor::after {
-  content: '|';
-  animation: blink 1s step-start infinite;
-  color: var(--accent);
-  font-weight: bold;
-}
+/* Efecto Máquina de Escribir */
+#case-briefing { font-family: 'Courier New', Courier, monospace; color: #d4c5a0; font-size: 1rem; line-height: 1.6; }
+.typewriter-cursor::after { content: '|'; animation: blink 1s step-start infinite; color: var(--accent); font-weight: bold; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* Caja de concepto (Enseñanza detallada de Watson) */
+/* Caja de concepto (Watson) */
 .concept-box { background: #14100a; border: 1px dashed var(--accent); border-left: 4px solid var(--accent); padding: 0.9rem 1rem; border-radius: 4px; margin-top: 1rem; font-size: 0.95rem; font-family: 'Segoe UI', sans-serif; line-height: 1.5; }
 .concept-box:empty { display: none; }
 .concept-box code { background: #242128; color: #e6c24a; padding: 0.15rem 0.4rem; border-radius: 3px; font-family: var(--mono); font-size: 0.85rem; }
@@ -85,7 +74,7 @@ body::after {
 .CodeMirror { border: 1px solid var(--border); border-radius: 6px; font-family: var(--mono); font-size: 0.95rem; height: 160px; }
 .CodeMirror-focused { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
 
-/* Estilos para el Autocompletado (Show Hint) */
+/* Autocompletado */
 .CodeMirror-hints { background: var(--panel-2) !important; border: 1px solid var(--accent) !important; box-shadow: 0 4px 10px rgba(0,0,0,0.8) !important; font-family: var(--mono) !important; border-radius: 4px; z-index: 10000; }
 .CodeMirror-hint { color: var(--text) !important; padding: 6px 12px !important; cursor: pointer; }
 li.CodeMirror-hint-active { background: var(--accent) !important; color: #111 !important; }
@@ -125,7 +114,7 @@ table.result-table tr:nth-child(even) td { background: #131216; }
 .confetti { position: fixed; width: 10px; height: 10px; background-color: #f00; top: -10px; z-index: 9999; pointer-events: none; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
 
-/* --- Estilos del Modal de Solución --- */
+/* Modal de Solución */
 dialog { background: var(--panel); color: var(--text); border: 1px solid var(--accent); border-radius: 8px; max-width: 600px; width: 90%; padding: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.8); margin: auto; }
 dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
 .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--panel-2); }
@@ -139,151 +128,31 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
 .modal-body li strong { color: var(--accent); font-family: var(--mono); background: #242128; padding: 0.1rem 0.4rem; border-radius: 3px; }
 .modal-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--border); text-align: right; background: var(--panel-2); }
 
-/* =========================================
-   🟢 NUEVO: SIMULADOR DE EXCEL (MESA DE ANÁLISIS)
-   ========================================= */
+/* Simulador de Excel */
+.excel-tabs { display: flex; gap: 2px; margin-top: 1rem; border-bottom: 2px solid var(--border); }
+.excel-tab-btn { background: var(--panel-2); border: 1px solid var(--border); border-bottom: none; color: var(--text); padding: 0.5rem 1rem; cursor: pointer; border-radius: 6px 6px 0 0; font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; transition: background 0.2s; }
+.excel-tab-btn.active { background: #217346; color: white; border-color: #217346; font-weight: bold; }
+.excel-container { display: none; background: #ffffff; color: #000; font-family: 'Segoe UI', Calibri, sans-serif; border: 1px solid #ccc; border-radius: 0 4px 4px 4px; overflow: auto; margin-top: 0; box-shadow: inset 0 0 10px rgba(0,0,0,0.1); }
+.excel-sheet { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.excel-sheet th, .excel-sheet td { border: 1px solid #d1d5db; padding: 4px 8px; text-align: left; }
+.excel-sheet th { background: #f3f4f6; color: #374151; text-align: center; font-weight: normal; }
+.excel-sheet tr:nth-child(even) td { background: #f9fafb; }
+.excel-sheet .excel-header-row th { background: #e5e7eb; font-weight: bold; font-size: 0.75rem; }
+.excel-sheet .excel-row-number { background: #e5e7eb; text-align: center; font-weight: bold; font-size: 0.75rem; color: #374151; width: 30px; }
+.excel-tip { margin-top: 1rem; background: #142117; border-left: 4px solid #217346; padding: 0.8rem 1rem; border-radius: 4px; font-family: 'Segoe UI', sans-serif; font-size: 0.9rem; color: #a3d9b5; }
+.excel-tip strong { color: #4caf7a; }
 
-/* Contenedor de las pestañas (Tabs) */
-.excel-tabs {
-  display: flex;
-  gap: 2px;
-  margin-top: 1rem;
-  border-bottom: 2px solid var(--border);
-}
-
-.excel-tab-btn {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  border-bottom: none;
-  color: var(--text);
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  border-radius: 6px 6px 0 0;
-  font-family: 'Segoe UI', sans-serif;
-  font-size: 0.85rem;
-  transition: background 0.2s;
-}
-
-.excel-tab-btn.active {
-  background: #217346; /* Verde oficial de Excel */
-  color: white;
-  border-color: #217346;
-  font-weight: bold;
-}
-
-/* Contenedor de la hoja de cálculo */
-.excel-container {
-  display: none; /* Oculto por defecto hasta que se active la pestaña */
-  background: #ffffff;
-  color: #000;
-  font-family: 'Segoe UI', Calibri, sans-serif;
-  border: 1px solid #ccc;
-  border-radius: 0 4px 4px 4px; /* Esquinas rectas arriba para unirse a la pestaña */
-  overflow: auto;
-  margin-top: 0;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
-}
-
-/* Tabla estilo Excel */
-.excel-sheet {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-
-.excel-sheet th, .excel-sheet td {
-  border: 1px solid #d1d5db;
-  padding: 4px 8px;
-  text-align: left;
-}
-
-.excel-sheet th {
-  background: #f3f4f6;
-  color: #374151;
-  text-align: center;
-  font-weight: normal;
-}
-
-.excel-sheet tr:nth-child(even) td {
-  background: #f9fafb;
-}
-
-/* Fila de letras A, B, C */
-.excel-sheet .excel-header-row th {
-  background: #e5e7eb;
-  font-weight: bold;
-  font-size: 0.75rem;
-}
-
-/* Columna de números 1, 2, 3 */
-.excel-sheet .excel-row-number {
-  background: #e5e7eb;
-  text-align: center;
-  font-weight: bold;
-  font-size: 0.75rem;
-  color: #374151;
-  width: 30px;
-}
-
-/* Caja de "Nota del Contable" (Tip de Excel) */
-.excel-tip {
-  margin-top: 1rem;
-  background: #142117;
-  border-left: 4px solid #217346;
-  padding: 0.8rem 1rem;
-  border-radius: 4px;
-  font-family: 'Segoe UI', sans-serif;
-  font-size: 0.9rem;
-  color: #a3d9b5;
-}
-.excel-tip strong {
-  color: #4caf7a;
-}
-
-/* Responsive */
-@media (max-width: 800px) { 
-  #app { grid-template-columns: 1fr; } 
-  #sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); } 
-  #main { padding: 1rem; } 
-  #toggle-sidebar-btn { display: block !important; }
-  #seasons.hidden-sidebar { display: none; }
-  body::after { display: none; } /* Quitar viñeta en móvil para ahorrar rendimiento */
-}
 /* ═══════════════════════════════════════════════ */
 /* ESTILOS DEL DASHBOARD (PANTALLA DE INICIO)      */
 /* ═══════════════════════════════════════════════ */
+#home-view { padding-top: 2rem; animation: fadeIn 0.5s ease; }
+#home-view h1 { font-size: 2.5rem; color: var(--accent); text-shadow: 0 2px 15px rgba(212, 175, 55, 0.4); margin-bottom: 0.5rem; letter-spacing: 2px; }
+#home-view > p { font-size: 1.1rem; color: var(--muted); margin-bottom: 2rem; }
 
-#home-view {
-  padding-top: 2rem;
-  animation: fadeIn 0.5s ease;
-}
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; margin-top: 1rem; }
 
-/* Título principal del Dashboard */
-#home-view h1 {
-  font-size: 2.5rem;
-  color: var(--accent);
-  text-shadow: 0 2px 15px rgba(212, 175, 55, 0.4);
-  margin-bottom: 0.5rem;
-  letter-spacing: 2px;
-}
-
-#home-view > p {
-  font-size: 1.1rem;
-  color: var(--muted);
-  margin-bottom: 2rem;
-}
-
-/* Cuadrícula de tarjetas */
-.course-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2rem;
-  margin-top: 1rem;
-}
-
-/* Tarjeta Individual */
 .course-card {
-  background: linear-gradient(145deg, #1c1a20, #131216); /* Degradado sutil */
+  background: linear-gradient(145deg, #1c1a20, #131216);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 2rem;
@@ -296,101 +165,199 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
   overflow: hidden;
 }
 
-/* Línea brillante superior en la tarjeta */
-.course-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; width: 100%; height: 3px;
-  background: linear-gradient(90deg, transparent, var(--border), transparent);
-  transition: background 0.3s;
-}
+.course-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, transparent, var(--border), transparent); transition: background 0.3s; }
+.course-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px rgba(212, 175, 55, 0.1); }
+.course-card:hover::before { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
 
-/* Efecto al pasar el ratón */
-.course-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--accent);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px rgba(212, 175, 55, 0.1);
-}
-
-.course-card:hover::before {
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-
-/* Etiquetas (Badges) */
-.course-badge {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-  align-self: flex-start;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-}
-
+.course-badge { display: inline-block; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem; align-self: flex-start; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
 .badge-t1 { background: rgba(212, 175, 55, 0.15); color: var(--accent); border: 1px solid var(--accent); }
 .badge-t2 { background: rgba(76, 175, 122, 0.15); color: var(--green); border: 1px solid var(--green); }
 
-/* Título y texto de la tarjeta */
-.course-card h3 {
-  font-size: 1.6rem;
-  margin: 0 0 1rem;
-  color: #fff;
-  font-family: 'Georgia', serif;
+.course-card h3 { font-size: 1.6rem; margin: 0 0 1rem; color: #fff; font-family: 'Georgia', serif; }
+.course-card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 2rem; flex-grow: 1; line-height: 1.6; }
+
+.course-progress-container { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: bold; color: var(--text); border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 1.2rem; font-family: 'Segoe UI', sans-serif; }
+.course-progress-bar-bg { flex-grow: 1; height: 8px; background: #0f0e11; border-radius: 4px; margin: 0 1rem; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.8); }
+.course-progress-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #b8860b, var(--accent)); transition: width 1s ease-in-out; }
+.course-progress-bar-fill.green { background: linear-gradient(90deg, #2e7d32, var(--green)); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Ocultar Sidebar en el Dashboard */
+#app.home-active { grid-template-columns: 1fr; }
+#app.home-active #sidebar { display: none; }
+
+
+/* ═══════════════════════════════════════════════ */
+/* 🟢 NUEVO: PANTALLA DE LOGIN (PERFIL)            */
+/* ═══════════════════════════════════════════════ */
+#login-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: #0f0e11;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: radial-gradient(circle at center, #1a181d 0%, #0f0e11 100%);
 }
 
-.course-card p {
+.login-box {
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 3rem;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1), inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.login-box h1 {
+  color: var(--accent);
+  font-size: 2rem;
+  margin-top: 0;
+  letter-spacing: 2px;
+}
+
+.login-box p {
   color: var(--muted);
   font-size: 0.95rem;
-  margin: 0 0 2rem;
-  flex-grow: 1;
-  line-height: 1.6;
+  margin-bottom: 2rem;
 }
 
-/* Barra de Progreso Visual dentro de la tarjeta */
-.course-progress-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  font-weight: bold;
-  color: var(--text);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  padding-top: 1.2rem;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-.course-progress-bar-bg {
-  flex-grow: 1;
-  height: 8px;
+.login-box input {
+  width: 100%;
+  padding: 1rem;
   background: #0f0e11;
-  border-radius: 4px;
-  margin: 0 1rem;
-  overflow: hidden;
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.3s;
 }
 
-.course-progress-bar-fill {
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #b8860b, var(--accent));
-  transition: width 1s ease-in-out;
+.login-box input:focus {
+  border-color: var(--accent);
 }
 
-.course-progress-bar-fill.green {
-  background: linear-gradient(90deg, #2e7d32, var(--green));
+/* Responsive */
+@media (max-width: 800px) { 
+  #app { grid-template-columns: 1fr; } 
+  #sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); } 
+  #main { padding: 1rem; } 
+  #toggle-sidebar-btn { display: block !important; }
+  #seasons.hidden-sidebar { display: none; }
+  body::after { display: none; } 
+}
+/* =========================================
+   🟢 ANIMACIÓN DEL BOTÓN SIGUIENTE CASO
+   ========================================= */
+#next-case-container {
+  animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+#next-case-btn {
+  box-shadow: 0 0 15px rgba(76, 175, 122, 0.4);
+  animation: pulse-green 2s infinite;
+}
+
+#next-case-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(76, 175, 122, 0.7);
+}
+
+@keyframes pulse-green {
+  0% { box-shadow: 0 0 0 0 rgba(76, 175, 122, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(76, 175, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 122, 0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
-/* Ocultar Sidebar en el Dashboard */
-#app.home-active { 
-  grid-template-columns: 1fr; /* El Main ocupa todo el ancho */
+/* =========================================
+   ENTRENAMIENTO INTERACTIVO
+   ========================================= */
+#manual-view { padding: 2rem; max-width: 1000px; margin: 0 auto; animation: fadeIn 0.5s ease; }
+.manual-header { text-align: center; margin-bottom: 2rem; }
+.manual-header h2 { font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem; text-shadow: 0 2px 10px rgba(212,175,55,0.3); }
+.manual-header p { color: var(--muted); font-size: 1.1rem; }
+
+.training-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+.training-box h3 { color: var(--accent); margin-top: 0; border-bottom: 1px dashed var(--border); padding-bottom: 0.5rem; }
+.training-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+/* Bloques para arrastrar (Clic para seleccionar) */
+.pool { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; min-height: 50px; padding: 1rem; background: #0f0e11; border-radius: 6px; border: 1px solid var(--border); }
+.drag-item { 
+  background: var(--panel-2); 
+  border: 1px solid var(--border); 
+  color: var(--text); 
+  padding: 0.6rem 1.2rem; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  font-family: var(--mono); 
+  font-weight: bold; 
+  font-size: 0.95rem; 
+  user-select: none; 
+  transition: all 0.2s; 
 }
-#app.home-active #sidebar { 
-  display: none; 
+/* =========================================
+   ENTRENAMIENTO INTERACTIVO (PUZZLE)
+   ========================================= */
+#manual-view { padding: 2rem; max-width: 1000px; margin: 0 auto; animation: fadeIn 0.5s ease; }
+.manual-header { text-align: center; margin-bottom: 2rem; }
+.manual-header h2 { font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem; text-shadow: 0 2px 10px rgba(212,175,55,0.3); }
+.manual-header p { color: var(--muted); font-size: 1.1rem; }
+
+.training-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+.training-box h3 { color: var(--accent); margin-top: 0; border-bottom: 1px dashed var(--border); padding-bottom: 0.5rem; }
+.training-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+.pool { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.5rem; min-height: 50px; padding: 1rem; background: #0f0e11; border-radius: 6px; border: 1px solid var(--border); }
+.drag-item { 
+  background: var(--panel-2); 
+  border: 1px solid var(--border); 
+  color: var(--text); 
+  padding: 0.6rem 1.2rem; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  font-family: var(--mono); 
+  font-weight: bold; 
+  font-size: 0.95rem; 
+  user-select: none; 
+  transition: all 0.2s; 
 }
+.drag-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.drag-item.selected { border-color: var(--accent); background: rgba(212, 175, 55, 0.15); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+
+.slots { display: flex; flex-direction: column; gap: 0.5rem; }
+.slot-row { display: flex; align-items: center; gap: 1rem; }
+.slot-number { color: var(--muted); font-weight: bold; font-family: var(--mono); width: 20px; }
+.drop-zone { 
+  flex-grow: 1; 
+  min-height: 45px; 
+  border: 2px dashed var(--border); 
+  border-radius: 6px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 0.5rem; 
+  transition: all 0.2s; 
+}
+.drop-zone.filled { border-style: solid; background: var(--panel-2); cursor: pointer; border-color: var(--accent); }
+.drop-zone.correct { border-color: var(--green); background: rgba(76, 175, 122, 0.1); }
+.drop-zone.incorrect { border-color: var(--accent-2); background: rgba(179, 57, 57, 0.1); }
+
+.slots-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.op-target { display: flex; flex-direction: column; gap: 0.3rem; }
+.op-target span { font-size: 0.85rem; color: var(--muted); }
+
+.feedback { margin-top: 1rem; font-weight: bold; font-size: 1rem; font-family: 'Segoe UI', sans-serif; }
+.feedback.success { color: var(--green); }
+.feedback.error { color: var(--accent-2); }
