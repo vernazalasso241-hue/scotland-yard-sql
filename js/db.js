@@ -1,4 +1,3 @@
-
 let SQL = null;
 let sqlInitPromise = null;
 
@@ -88,7 +87,7 @@ function computeExpectedResult(caseData) {
 }
 
 // ─── EJECUTAR CONSULTAS DEL USUARIO ───
-function executeUserQuery(db, sql, allowPragma = false) {
+function executeUserQuery(db, sql, allowPragma = false, allowWrite = false) {
     const trimmed = sql.trim();
 
     if (!trimmed) {
@@ -105,15 +104,22 @@ function executeUserQuery(db, sql, allowPragma = false) {
         if (!/^PRAGMA\s+table_info\s*\(\s*['"]?\w+['"]?\s*\)\s*;?$/i.test(trimmed)) {
             throw new Error('Solo se permite PRAGMA table_info(nombre_tabla).');
         }
-    } else if (!/^\s*(SELECT|WITH)\b/i.test(trimmed)) {
-        throw new Error('Solo se permiten consultas SELECT o WITH ... SELECT.');
-    }
+    } else if (allowWrite) {
+        const hasForbiddenDDL = /\b(DROP|ALTER|CREATE|REPLACE|TRUNCATE|ATTACH|DETACH|VACUUM)\b/i.test(trimmed);
+        if (hasForbiddenDDL) {
+            throw new Error('Operación de estructura no permitida en este expediente.');
+        }
+    } else {
+        if (!/^\s*(SELECT|WITH)\b/i.test(trimmed)) {
+            throw new Error('Solo se permiten consultas SELECT o WITH ... SELECT.');
+        }
 
-    const forbidden =
-        /(^|;)\s*(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|REPLACE|TRUNCATE|ATTACH|DETACH|VACUUM)\b/i;
+        const forbidden =
+            /(^|;)\s*(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|REPLACE|TRUNCATE|ATTACH|DETACH|VACUUM)\b/i;
 
-    if (forbidden.test(trimmed) && !isPragma) {
-        throw new Error('Consulta no permitida. Solo lectura.');
+        if (forbidden.test(trimmed)) {
+            throw new Error('Consulta no permitida. Solo lectura.');
+        }
     }
 
     const results = db.exec(trimmed);
